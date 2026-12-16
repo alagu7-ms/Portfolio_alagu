@@ -1,0 +1,27 @@
+<section id="skills" class="section section-alt">
+    <div class="container">
+        <div class="section-title reveal">
+            <span class="section-kicker">What I work with</span>
+            <h2>My <span class="gradient-text">Skills</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for skill in skills %}
+            <div class="col-6 col-md-4 col-lg-3 reveal">
+                <div class="glass-card hover-lift skill-card h-100">
+                    <div class="icon-box"><i class="{{ skill.icon }}"></i></div>
+                    <h5>{{ skill.name }}</h5>
+                    <div class="skill-meta"><span>{{ skill.get_category_display }}</span><span>{{ skill.level }}%</span></div>
+                    <div class="progress custom-progress" role="progressbar" aria-label="{{ skill.name }} proficiency"
+                         aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" style="--level: {{ skill.level }}%"></div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted-custom">Skills will appear here once added in the admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,42 @@
+<section id="projects" class="section">
+    <div class="container">
+        <div class="section-title reveal">
+            <span class="section-kicker">What I have built</span>
+            <h2>Featured <span class="gradient-text">Projects</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4 reveal">
+                <article class="glass-card hover-lift project-card h-100">
+                    <div class="project-thumb">
+                        {% if project.image %}
+                            <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+                        {% else %}
+                            <div class="project-thumb-fallback"><i class="fa-solid fa-laptop-code"></i></div>
+                        {% endif %}
+                    </div>
+                    <div class="project-body">
+                        <h4>{{ project.title }}</h4>
+                        <p class="text-muted-custom">{{ project.description }}</p>
+                        <div class="tag-list mb-3">
+                            {% for tech in project.tech_list %}<span class="tag">{{ tech }}</span>{% endfor %}
+                        </div>
+                        <div class="project-links">
+                            {% if project.github_url %}
+                            <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-outline-glow btn-sm"><i class="fa-brands fa-github me-1"></i>GitHub</a>
+                            {% endif %}
+                            {% if project.live_url %}
+                            <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-gradient btn-sm"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i>Live Demo</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted-custom">Projects will appear here once added in the admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>

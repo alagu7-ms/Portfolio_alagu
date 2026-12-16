@@ -1,0 +1,51 @@
+{% load static %}
+<section id="home" class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start hero-text">
+                <span class="hero-badge"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Welcome to my portfolio</span>
+
+                <h1 class="hero-title">Hi, I'm <span class="gradient-text">{{ profile.name }}</span></h1>
+
+                <h2 class="hero-role"><span id="typedText">{{ profile.role }}</span><span class="typed-cursor">|</span></h2>
+
+                <p class="hero-intro">{{ profile.intro }}</p>
+
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mt-4">
+                    {% if profile.resume %}
+                    <a href="{% url 'core:resume_download' %}" class="btn btn-gradient btn-lg">
+                        <i class="fa-solid fa-download me-2"></i>Download Resume
+                    </a>
+                    {% endif %}
+                    <a href="#contact" class="btn btn-outline-glow btn-lg"><i class="fa-solid fa-paper-plane me-2"></i>Hire Me</a>
+                    <a href="#projects" class="btn btn-ghost btn-lg"><i class="fa-solid fa-laptop-code me-2"></i>View Projects</a>
+                </div>
+
+                <div class="social-links mt-4 justify-content-center justify-content-lg-start">
+                    {% include "includes/_social.html" %}
+                </div>
+            </div>
+
+            <div class="col-lg-5 order-1 order-lg-2 text-center">
+                <div class="avatar-wrapper">
+                    <div class="avatar-ring"></div>
+                    {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="avatar-img">
+                    {% else %}
+                        <img src="{% static 'images/avatar-placeholder.svg' %}" alt="{{ profile.name }}" class="avatar-img">
+                    {% endif %}
+                    <span class="floating-chip chip-1"><i class="fa-brands fa-python me-1"></i>Python</span>
+                    <span class="floating-chip chip-2"><i class="fa-solid fa-code me-1"></i>Django</span>
+                    <span class="floating-chip chip-3"><i class="fa-brands fa-js me-1"></i>JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#about" class="scroll-down" aria-label="Scroll to About section"><i class="fa-solid fa-chevron-down"></i></a>
+    {{ profile.typing_list|json_script:"typing-data" }}
+</section>

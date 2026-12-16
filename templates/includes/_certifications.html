@@ -1,0 +1,36 @@
+<section id="certifications" class="section section-alt">
+    <div class="container">
+        <div class="section-title reveal">
+            <span class="section-kicker">Proof of learning</span>
+            <h2><span class="gradient-text">Certifications</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for cert in certifications %}
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="glass-card hover-lift h-100 cert-card">
+                    {% if cert.image %}
+                        <img src="{{ cert.image.url }}" alt="{{ cert.name }} certificate" class="cert-image" loading="lazy">
+                    {% else %}
+                        <div class="icon-box"><i class="fa-solid fa-certificate"></i></div>
+                    {% endif %}
+                    <h5>{{ cert.name }}</h5>
+                    <p class="institution mb-1"><i class="fa-solid fa-building-columns me-2"></i>{{ cert.organization }}</p>
+                    <p class="period"><i class="fa-regular fa-calendar me-2"></i>{{ cert.completed_on|date:"F Y" }}</p>
+                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                        {% if cert.certificate_url %}
+                        <a href="{{ cert.certificate_url }}" target="_blank" rel="noopener" class="btn btn-outline-glow btn-sm"><i class="fa-regular fa-file-lines me-1"></i>View Certificate</a>
+                        {% endif %}
+                        {% if cert.credential_url %}
+                        <a href="{{ cert.credential_url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="fa-solid fa-link me-1"></i>Verify</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted-custom">Certifications will appear here once added in the admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
