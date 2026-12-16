@@ -1,0 +1,30 @@
+<section id="education" class="section">
+    <div class="container">
+        <div class="section-title reveal">
+            <span class="section-kicker">My academic journey</span>
+            <h2><span class="gradient-text">Education</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="timeline">
+                    {% for edu in educations %}
+                    <div class="timeline-item reveal">
+                        <span class="timeline-dot"></span>
+                        <div class="glass-card hover-lift timeline-card">
+                            <span class="period-badge"><i class="fa-regular fa-calendar me-1"></i>{{ edu.period }}</span>
+                            <h4>{{ edu.degree }}</h4>
+                            <p class="institution"><i class="fa-solid fa-graduation-cap me-2"></i>{{ edu.institution }}</p>
+                            {% if edu.grade %}<p class="grade"><i class="fa-solid fa-award me-2"></i>{{ edu.grade }}</p>{% endif %}
+                            {% if edu.description %}<p class="mb-0 text-muted-custom">{{ edu.description }}</p>{% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-center text-muted-custom">Education details will appear here once added in the admin panel.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

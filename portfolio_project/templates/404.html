@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ profile.name }}{% endblock %}
+{% block content %}
+<section class="hero text-center">
+    <div class="container position-relative">
+        <h1 class="hero-title"><span class="gradient-text">404</span></h1>
+        <h2 class="hero-role">Page not found</h2>
+        <p class="hero-intro mx-auto">The page you are looking for does not exist or has been moved.</p>
+        <a href="{% url 'core:home' %}" class="btn btn-gradient btn-lg mt-3"><i class="fa-solid fa-house me-2"></i>Back to Home</a>
+    </div>
+</section>
+{% endblock %}

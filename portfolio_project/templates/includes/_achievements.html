@@ -1,0 +1,26 @@
+<section id="achievements" class="section">
+    <div class="container">
+        <div class="section-title reveal">
+            <span class="section-kicker">Milestones</span>
+            <h2><span class="gradient-text">Achievements</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for item in achievements %}
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="glass-card hover-lift h-100 achievement-card">
+                    <div class="icon-box"><i class="{{ item.icon }}"></i></div>
+                    <div>
+                        <h5>{{ item.title }}</h5>
+                        {% if item.achieved_on %}<p class="period mb-2">{{ item.achieved_on|date:"F Y" }}</p>{% endif %}
+                        {% if item.description %}<p class="mb-0 text-muted-custom">{{ item.description }}</p>{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted-custom">Achievements will appear here once added in the admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>

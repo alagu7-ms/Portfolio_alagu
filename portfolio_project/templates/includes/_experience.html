@@ -1,0 +1,25 @@
+<section id="experience" class="section section-alt">
+    <div class="container">
+        <div class="section-title reveal">
+            <span class="section-kicker">Where I have worked</span>
+            <h2>My <span class="gradient-text">Experience</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for exp in experiences %}
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="glass-card hover-lift h-100 experience-card">
+                    <span class="kind-badge kind-{{ exp.kind }}">{{ exp.get_kind_display }}</span>
+                    <h4>{{ exp.role }}</h4>
+                    <p class="institution"><i class="fa-solid fa-building me-2"></i>{{ exp.organization }}</p>
+                    <p class="period"><i class="fa-regular fa-calendar me-2"></i>{{ exp.period }}</p>
+                    {% if exp.description %}<p class="mb-0 text-muted-custom">{{ exp.description }}</p>{% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted-custom">Experience will appear here once added in the admin panel.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,71 @@
+<section id="contact" class="section"{% if scroll_to_contact %} data-scroll-to-contact{% endif %}>
+    <div class="container">
+        <div class="section-title reveal">
+            <span class="section-kicker">Let's work together</span>
+            <h2>Get In <span class="gradient-text">Touch</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-5 reveal">
+                <h4 class="mb-3">Have a project in mind?</h4>
+                <p class="text-muted-custom">Send me a message and I will reply as soon as possible.</p>
+
+                <div class="contact-info">
+                    {% if profile.email %}
+                    <a href="mailto:{{ profile.email }}" class="glass-card hover-lift contact-item">
+                        <span class="icon-box"><i class="fa-solid fa-envelope"></i></span>
+                        <span><small>Email</small>{{ profile.email }}</span>
+                    </a>
+                    {% endif %}
+                    {% if profile.phone %}
+                    <a href="tel:{{ profile.phone|cut:' ' }}" class="glass-card hover-lift contact-item">
+                        <span class="icon-box"><i class="fa-solid fa-phone"></i></span>
+                        <span><small>Phone</small>{{ profile.phone }}</span>
+                    </a>
+                    {% endif %}
+                    {% if profile.location %}
+                    <div class="glass-card contact-item">
+                        <span class="icon-box"><i class="fa-solid fa-location-dot"></i></span>
+                        <span><small>Location</small>{{ profile.location }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="social-links mt-4">
+                    {% include "includes/_social.html" %}
+                </div>
+            </div>
+
+            <div class="col-lg-7 reveal">
+                <div class="glass-card contact-card">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        <i class="fa-solid {% if message.tags == 'success' %}fa-circle-check{% else %}fa-circle-exclamation{% endif %} me-2"></i>{{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+
+                    <form method="post" action="{% url 'contact:submit' %}" id="contactForm">
+                        {% csrf_token %}
+                        <div class="visually-hidden" aria-hidden="true">
+                            <label for="{{ contact_form.website.id_for_label }}">Leave this field empty</label>
+                            {{ contact_form.website }}
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">{% include "includes/_field.html" with field=contact_form.name %}</div>
+                            <div class="col-md-6">{% include "includes/_field.html" with field=contact_form.email %}</div>
+                        </div>
+                        {% include "includes/_field.html" with field=contact_form.subject %}
+                        {% include "includes/_field.html" with field=contact_form.message %}
+
+                        <button type="submit" class="btn btn-gradient btn-lg w-100" id="contactSubmit">
+                            <span class="btn-label"><i class="fa-solid fa-paper-plane me-2"></i>Send Message</span>
+                            <span class="btn-loading d-none"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Sending...</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

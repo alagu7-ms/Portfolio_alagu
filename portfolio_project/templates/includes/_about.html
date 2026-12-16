@@ -1,0 +1,68 @@
+{% load static %}
+<section id="about" class="section">
+    <div class="container">
+        <div class="section-title reveal">
+            <span class="section-kicker">Get to know me</span>
+            <h2>About <span class="gradient-text">Me</span></h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5 reveal">
+                <div class="about-image-wrap">
+                    {% if profile.about_image %}
+                        <img src="{{ profile.about_image.url }}" alt="{{ profile.name }}" class="about-image">
+                    {% elif profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="about-image">
+                    {% else %}
+                        <img src="{% static 'images/avatar-placeholder.svg' %}" alt="{{ profile.name }}" class="about-image">
+                    {% endif %}
+                    <div class="exp-badge glass-card">
+                        <strong>{{ profile.experience_label }}</strong>
+                        <span>Experience</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7 reveal">
+                <h3 class="mb-3">{{ profile.role }}</h3>
+                <div class="text-muted-custom">{{ profile.about_text|linebreaks }}</div>
+
+                <div class="row g-3 my-3">
+                    <div class="col-md-6">
+                        <div class="glass-card info-card h-100">
+                            <h5><i class="fa-solid fa-bullseye me-2"></i>Career Objective</h5>
+                            <p class="mb-0 text-muted-custom">{{ profile.career_objective }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card info-card h-100">
+                            <h5><i class="fa-solid fa-user-check me-2"></i>Personal Summary</h5>
+                            <p class="mb-0 text-muted-custom">{{ profile.personal_summary }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                {% if profile.interests_list %}
+                <h5 class="mt-4 mb-3">Technical Interests</h5>
+                <div class="tag-list">
+                    {% for interest in profile.interests_list %}<span class="tag">{{ interest }}</span>{% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="row g-3 text-center my-4">
+                    <div class="col-4"><div class="stat glass-card"><strong>{{ profile.experience_label }}</strong><span>Experience</span></div></div>
+                    <div class="col-4"><div class="stat glass-card"><strong>{{ projects|length }}</strong><span>Projects</span></div></div>
+                    <div class="col-4"><div class="stat glass-card"><strong>{{ certifications|length }}</strong><span>Certificates</span></div></div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3">
+                    {% if profile.resume %}
+                    <a href="{% url 'core:resume_download' %}" class="btn btn-gradient"><i class="fa-solid fa-download me-2"></i>Download Resume</a>
+                    {% endif %}
+                    <a href="#contact" class="btn btn-outline-glow"><i class="fa-solid fa-envelope me-2"></i>Let's Talk</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
