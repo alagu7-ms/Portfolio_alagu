@@ -28,9 +28,7 @@ if not DEBUG and SECRET_KEY == DEV_SECRET_KEY:
 
 
 ALLOWED_HOSTS = [
-    ".vercel.app",
-    "localhost",
-    "127.0.0.1",
+    "alaguportfolio-jg0l998z0-alagu5.vercel.app"
 ]
 
 CSRF_TRUSTED_ORIGINS = [
