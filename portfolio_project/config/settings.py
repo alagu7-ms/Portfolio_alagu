@@ -21,13 +21,17 @@ def env_list(name, default=""):
 # ---------------------------------------------------------------------------
 DEV_SECRET_KEY = "django-insecure-dev-only-key-change-me"
 SECRET_KEY = os.environ.get("SECRET_KEY", DEV_SECRET_KEY)
-DEBUG = env_bool("DEBUG", True)
+DEBUG = False
 
 if not DEBUG and SECRET_KEY == DEV_SECRET_KEY:
     raise ImproperlyConfigured("Set the SECRET_KEY environment variable when DEBUG is False.")
 
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
-CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+ALLOWED_HOSTS = [
+    "alag uportfolio.vercel.app",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://alag uportfolio.vercel.app",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
