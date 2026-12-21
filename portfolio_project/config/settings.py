@@ -26,11 +26,15 @@ DEBUG = False
 if not DEBUG and SECRET_KEY == DEV_SECRET_KEY:
     raise ImproperlyConfigured("Set the SECRET_KEY environment variable when DEBUG is False.")
 
+
 ALLOWED_HOSTS = [
-    "alaguportfolio.vercel.app",
+    ".vercel.app",
+    "localhost",
+    "127.0.0.1",
 ]
+
 CSRF_TRUSTED_ORIGINS = [
-    "https://alaguportfolio.vercel.app",
+    "https://*.vercel.app",
 ]
 
 INSTALLED_APPS = [
